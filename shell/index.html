@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Windows 12 Shell</title>
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <section id="lock">
+    <div id="time">00:00</div>
+    <div id="date">--</div>
+    <div id="swipeHint">Проведи вверх мышью (или нажми Enter), чтобы разблокировать</div>
+  </section>
+
+  <main id="desktop">
+    <section id="icons">
+      <div class="icon" data-app="browser"><div class="ico">E</div><span>Браузер</span></div>
+      <div class="icon" data-app="settings"><div class="ico gray">⚙</div><span>Настройки</span></div>
+      <div class="icon" data-app="store"><div class="ico green">S</div><span>Магазин</span></div>
+      <div class="icon" data-app="explorer"><div class="ico yellow">📁</div><span>Проводник</span></div>
+      <div class="icon" data-app="media"><div class="ico pink">♫</div><span>Медиа</span></div>
+      <div class="icon" data-app="terminal"><div class="ico purple">⌘</div><span>Терминал</span></div>
+      <div class="icon" data-app="notes"><div class="ico orange">🗒</div><span>Заметки</span></div>
+      <div class="icon" data-app="mail"><div class="ico cyan">✉</div><span>Почта</span></div>
+      <div class="icon" data-app="camera"><div class="ico red">📷</div><span>Камера</span></div>
+      <div class="icon" data-app="calendar"><div class="ico teal">📅</div><span>Календарь</span></div>
+    </section>
+
+    <footer id="taskbar" class="glass">
+      <button id="startBtn" title="Start"></button>
+      <button id="searchBtn" title="Search">🔎</button>
+      <div class="tb-center">
+        <div class="tb-app" data-app="browser">E</div>
+        <div class="tb-app" data-app="explorer">📁</div>
+        <div class="tb-app" data-app="store">S</div>
+        <div class="tb-app" data-app="notes">🗒</div>
+        <div class="tb-app" data-app="mail">✉</div>
+      </div>
+      <button id="widgetsBtn" title="Widgets">◫</button>
+      <button id="quickBtn" title="Quick Settings">☰</button>
+      <button id="notifBtn" title="Notifications">🔔</button>
+      <div id="clock">--:--</div>
+    </footer>
+  </main>
+
+  <section id="startMenu" class="panel glass">
+    <div class="panel-title-row">
+      <h3>Пуск</h3>
+      <button id="powerBtn" class="ghost-btn">⏻</button>
+    </div>
+    <input id="startSearch" class="search-input" placeholder="Поиск приложений..." />
+    <div id="startGrid" class="apps"></div>
+  </section>
+
+  <section id="searchPanel" class="panel glass">
+    <h4>Глобальный поиск</h4>
+    <input id="globalSearch" class="search-input" placeholder="Найти приложение..." />
+    <div id="searchResults" class="search-results"></div>
+  </section>
+
+  <section id="commandPalette" class="panel glass">
+    <h4>Command Palette <span class="muted">(Ctrl+K)</span></h4>
+    <input id="paletteInput" class="search-input" placeholder="Команда или приложение..." />
+    <div id="paletteResults" class="search-results"></div>
+  </section>
+
+  <section id="window" class="panel glass">
+    <header id="winHead">
+      <strong id="winTitle">App</strong>
+      <button id="minWin">—</button>
+      <button id="maxWin">▢</button>
+      <button id="closeWin">✕</button>
+    </header>
+    <div id="winBody"></div>
+  </section>
+
+  <section id="quickPanel" class="panel glass">
+    <h4>Быстрые настройки</h4>
+    <div class="toggles">
+      <button class="toggle is-on">Wi‑Fi</button>
+      <button class="toggle">Bluetooth</button>
+      <button class="toggle is-on">Night Light</button>
+      <button class="toggle">Focus</button>
+      <button class="toggle">Airplane</button>
+      <button class="toggle is-on">Balanced</button>
+    </div>
+    <div class="sliders">
+      <label>Яркость <input type="range" id="brightness" min="40" max="140" value="100" /></label>
+      <label>Прозрачность <input type="range" id="glass" min="30" max="90" value="62" /></label>
+    </div>
+    <div class="theme-row">
+      <button class="theme-btn" data-theme="aurora">Aurora</button>
+      <button class="theme-btn" data-theme="sunset">Sunset</button>
+      <button class="theme-btn" data-theme="midnight">Midnight</button>
+    </div>
+  </section>
+
+  <section id="widgetsPanel" class="panel glass">
+    <h4>Виджеты</h4>
+    <div class="widget-grid">
+      <div class="card"><strong>Погода</strong><p id="wWeather">+22° / Ясно</p></div>
+      <div class="card"><strong>Задачи</strong><p>• Доделать Win12 Shell</p><p>• Настроить тему</p></div>
+      <div class="card"><strong>Система</strong><p id="wStatus">CPU: 12% / RAM: 48%</p></div>
+      <div class="card"><strong>Музыка</strong><p>Now: Synthwave FM</p></div>
+    </div>
+  </section>
+
+  <section id="notifPanel" class="panel glass">
+    <h4>Уведомления</h4>
+    <div id="notifList" class="notif-list"></div>
+  </section>
+
+  <section id="powerMenu" class="panel glass">
+    <button class="power-action" data-power="sleep">Сон (демо)</button>
+    <button class="power-action" data-power="restart">Перезапуск (демо)</button>
+    <button class="power-action" data-power="shutdown">Выключение (демо)</button>
+  </section>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>
