@@ -1,0 +1,50 @@
+{
+  "browser": {
+    "title": "Браузер",
+    "body": "<div class='browser-shell card'><div class='browser-toolbar'><button class='btn nav-btn' data-browser-action='back'>←</button><button class='btn nav-btn' data-browser-action='forward'>→</button><button class='btn nav-btn' data-browser-action='reload'>⟳</button><input id='browserUrl' class='browser-url' value='https://example.com' /><button class='btn' id='browserGo'>Go</button></div><iframe id='browserFrame' class='browser-frame' src='https://example.com' referrerpolicy='no-referrer'></iframe><p class='browser-note'>Встроенный демо-браузер внутри оболочки.</p></div>"
+  },
+  "settings": {
+    "title": "Настройки",
+    "body": "<div class='grid'><div class='card'><h3>Система</h3><p>Тема: Neon Aurora</p><p>Эффекты: Включены</p></div><div class='card'><h3>Персонализация</h3><p>Обои: Aurora Blue</p><p>Taskbar: Centered</p></div><div class='card'><h3>Сеть</h3><p>Wi-Fi: Connected</p><p>VPN: Off</p></div></div>"
+  },
+  "store": {
+    "title": "Магазин приложений",
+    "body": "<div class='grid'><div class='card'><strong>Photo Pro</strong><p>Редактор фото</p><button class='btn'>Установить</button></div><div class='card'><strong>Dev Studio</strong><p>IDE</p><button class='btn'>Установить</button></div><div class='card'><strong>Music Box</strong><p>Плеер</p><button class='btn'>Установить</button></div><div class='card'><strong>Game Hub</strong><p>Игровой лаунчер</p><button class='btn'>Установить</button></div></div>"
+  },
+  "explorer": {
+    "title": "Проводник",
+    "body": "<div class='grid'><div class='card'><strong>Этот компьютер</strong><p>Локальный диск (C:)</p><p>Документы</p><p>Загрузки</p></div><div class='card'><strong>Быстрый доступ</strong><p>Рабочий стол</p><p>Изображения</p><p>Музыка</p></div><div class='card'><strong>Облако</strong><p>WinCloud Drive</p><p>Синхронизация: On</p></div></div>"
+  },
+  "media": {
+    "title": "Медиа",
+    "body": "<div class='grid'><div class='card'><strong>Now Playing</strong><p>Sunset Synthwave</p><button class='btn'>Play</button></div><div class='card'><strong>Библиотека</strong><p>Альбомы: 56</p><p>Треки: 1489</p></div></div>"
+  },
+  "terminal": {
+    "title": "Терминал",
+    "body": "<div class='card'><pre style='margin:0;color:#93ffba'>PS C:\\> win12-shell --status\nSTATUS: RUNNING\nMODE: SAFE DEMO\nNO SYSTEM LOCKDOWN ENABLED</pre></div>"
+  },
+  "notes": {
+    "title": "Заметки",
+    "body": "<div class='card'><h3>Quick Notes</h3><textarea id='notesEditor' style='width:100%;min-height:340px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(8,15,28,.6);color:#fff;padding:10px;'>Идеи для Win12 Shell...</textarea><p style='opacity:.8'>Сохраняется локально в браузере.</p></div>"
+  },
+  "mail": {
+    "title": "Почта",
+    "body": "<div class='grid'><div class='card'><strong>Входящие</strong><p>• Welcome to Win12 Shell</p><p>• Ваш отчёт готов</p><p>• Weekly digest</p></div><div class='card'><strong>Новый черновик</strong><input style='width:100%;margin:6px 0;padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.2);color:#fff' placeholder='Тема' /><textarea style='width:100%;min-height:160px;padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.2);color:#fff' placeholder='Сообщение'></textarea></div></div>"
+  },
+  "camera": {
+    "title": "Камера",
+    "body": "<div class='card'><h3>Камера (демо)</h3><div style='height:360px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:linear-gradient(145deg,#151f34,#20355f);display:grid;place-items:center'>Preview</div><p style='opacity:.8'>Для реальной камеры нужны разрешения браузера.</p></div>"
+  },
+  "calendar": {
+    "title": "Календарь",
+    "body": "<div class='grid'><div class='card'><h3>Сегодня</h3><p>09:00 — Standup</p><p>12:30 — Lunch</p><p>16:00 — Review</p></div><div class='card'><h3>Ближайшее</h3><p>Завтра: Demo</p><p>Пятница: Release</p></div></div>"
+  },
+  "about": {
+    "title": "О системе",
+    "body": "<div class='card'><h3>Windows 12 Shell Demo Ultra</h3><p>Безопасная демонстрационная оболочка в user-space.</p></div>"
+  },
+  "updates": {
+    "title": "Обновления",
+    "body": "<div class='card'><p>Проверка обновлений завершена. Всё актуально.</p></div>"
+  }
+}

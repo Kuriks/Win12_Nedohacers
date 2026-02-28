@@ -1,17 +1,61 @@
 @echo off
-title Windows 12 Builder
-echo Creating Windows 12 Setup Package...
+setlocal enabledelayedexpansion
 
-REM Создаем SFX архив через PowerShell
-powershell -Command "Compress-Archive -Path Windows12_Setup.ps1, README.md -DestinationPath Windows12_Files.zip"
+title Windows 12 Shell Demo Builder
+echo =========================================
+echo   Windows 12 Shell Demo - Package Build
+echo =========================================
+echo.
 
-REM Создаем BAT файл который распаковывает и запускает
-echo @echo off > Windows12_Setup.exe
-echo echo Extracting Windows 12 Setup... >> Windows12_Setup.exe
-echo powershell -Command "Expand-Archive -Path %%~f0 -DestinationPath %%temp%%\Win12Setup" >> Windows12_Setup.exe
-echo cd /d "%%temp%%\Win12Setup" >> Windows12_Setup.exe
-echo powershell -ExecutionPolicy Bypass -File Windows12_Setup.ps1 >> Windows12_Setup.exe
+if exist dist rmdir /s /q dist
+mkdir dist
+mkdir dist\Windows12ShellDemo
+mkdir dist\Windows12ShellDemo\shell
+mkdir dist\Windows12ShellDemo\shell\assets
+
+copy /y Windows12_Setup.ps1 dist\Windows12ShellDemo\ >nul
+copy /y shell\index.html dist\Windows12ShellDemo\shell\ >nul
+copy /y shell\assets\styles.css dist\Windows12ShellDemo\shell\assets\ >nul
+copy /y shell\assets\app.js dist\Windows12ShellDemo\shell\assets\ >nul
+copy /y shell\assets\apps.json dist\Windows12ShellDemo\shell\assets\ >nul
+
+(
+  echo Windows 12 Shell Demo ^(Safe Ultra Edition^)
+  echo.
+  echo Files in this package:
+  echo - Windows12_Setup.ps1
+  echo - shell\index.html
+  echo - shell\assets\styles.css
+  echo - shell\assets\app.js
+  echo - shell\assets\apps.json
+  echo.
+  echo Install command:
+  echo   powershell -ExecutionPolicy Bypass -File Windows12_Setup.ps1
+  echo.
+  echo Features:
+  echo - Lock screen with swipe-up unlock
+  echo - Modular multi-file shell assets
+  echo - Desktop shell: Browser / Settings / Store / Explorer / Media / Terminal / Notes / Mail / Camera / Calendar
+  echo - Quick Settings + Notifications + Widgets + Search + Command Palette panels
+  echo - Theme presets + draggable app window + command palette (Ctrl+K)
+  echo - Optional autostart after sign-in
+  echo - Optional BAT timer action: Win12_After10Min.bat
+  echo.
+  echo Safety:
+  echo - User-space install only
+  echo - No Winlogon shell replacement
+  echo - No disabling Task Manager/Registry tools
+) > dist\Windows12ShellDemo\README.txt
+
+powershell -NoProfile -Command "Compress-Archive -Path 'dist\\Windows12ShellDemo\\*' -DestinationPath 'dist\\Windows12ShellDemo.zip' -Force"
+
+if errorlevel 1 (
+  echo Build failed.
+  exit /b 1
+)
 
 echo.
-echo Build complete! File created: Windows12_Setup.exe
-pause
+echo Build complete:
+echo   dist\Windows12ShellDemo.zip
+echo.
+endlocal
